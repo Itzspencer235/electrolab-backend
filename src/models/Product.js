@@ -24,6 +24,9 @@ const ProductSchema = new mongoose.Schema({
   images:        [{ type: String }],
   circuitImages: [{ type: String }],
   cloudinaryId:  { type: String, default: '' },
+  // Placeholder blur for imageUrl, set by the server (services/blurhash.js)
+  blurhash:      { type: String, default: '' },
+  blurhashFor:   { type: String, default: '' }, // the imageUrl the hash was made from
   // Shop
   price:    { type: Number, required: true },
   // ← Free-text category: no enum constraint, admins type whatever they want

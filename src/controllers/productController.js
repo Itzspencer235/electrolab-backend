@@ -34,6 +34,7 @@ exports.getProducts = async (req, res) => {
       stock:    p.stock,
       imageUrl: p.imageUrl,
       images:   p.images,
+      blurhash: p.blurhash || '',
     }));
     res.json(result);
   } catch (err) {
@@ -64,6 +65,7 @@ exports.getProduct = async (req, res) => {
       imageUrl:         p.imageUrl || '',
       images:           p.images || [],
       circuitImages:    p.circuitImages || [],
+      blurhash:         p.blurhash || '',
     });
   } catch (err) {
     console.error(err); res.status(500).json({ message: 'Server error' });

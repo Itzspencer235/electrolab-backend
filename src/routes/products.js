@@ -3,6 +3,7 @@ const { adminMiddleware } = require('../middleware/auth');
 const { cloudinary } = require('../middleware/upload');
 const Product = require('../models/Product');
 const { getProducts, getProduct } = require('../controllers/productController');
+const { refreshBlurhash } = require('../services/blurhash');
 
 // ── /categories MUST be first — before both / and /:id ────────────────────
 // Express matches top-to-bottom. If /:id appears before this, the string
@@ -77,6 +78,7 @@ router.post('/', adminMiddleware, async (req, res) => {
     });
     await product.save();
     res.status(201).json(product);
+    refreshBlurhash(product); // in the background: the admin doesn't wait for it
   } catch (err) {
     res.status(400).json({ message: err.message });
   }
@@ -109,6 +111,7 @@ router.put('/:id', adminMiddleware, async (req, res) => {
     const product = await Product.findByIdAndUpdate(
         req.params.id, update, { new: true, runValidators: true });
     res.json(product);
+    refreshBlurhash(product);
   } catch (err) {
     res.status(400).json({ message: err.message });
   }

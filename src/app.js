@@ -71,6 +71,9 @@ mongoose.connect(process.env.MONGO_URI)
     // Replace old unique email/phone indexes that break Google/Facebook sign-up
     require('./utils/fixUserIndexes')()
       .catch(err => console.error('❌ User index fix failed:', err.message));
+    // Placeholder blurs for products saved before blurhash existed
+    require('./services/blurhash').backfillBlurhashes()
+      .catch(err => console.error('❌ Blurhash backfill failed:', err.message));
     app.listen(process.env.PORT || 5000, '0.0.0.0', () => {
       console.log(`✅ Server on port ${process.env.PORT || 5000}`);
     });
